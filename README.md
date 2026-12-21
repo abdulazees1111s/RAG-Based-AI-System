@@ -12,6 +12,7 @@ This project implements a **document-based question answering system** where:
 * Stored in a vector database (FAISS)
 * Retrieved based on user query
 * Passed to an LLM for **context-aware, grounded answers**
+* **Middlwware**: this middleware intercepts and validates user request to ensure securites
 
 The system avoids hallucination by answering **only from provided data**
 
@@ -26,6 +27,7 @@ The system avoids hallucination by answering **only from provided data**
 *  Environment-based configuration (.env)
 *  Support for multiple LLM providers (OpenRouter / others)
 *  No hallucination (strict context-based answers)
+*  Implement request delay middleware
 
 ---
 
@@ -38,29 +40,6 @@ The system avoids hallucination by answering **only from provided data**
 | Embeddings | sentence-transformers |
 | LLM        | OpenRouter API        |
 | Language   | Python                |
-
----
-
-## Project Structure
-
-```
-rag-ai-system/
-│
-├── data/              # Input documents
-│   └── sample.txt
-│
-├── vectorstore/       # FAISS index (ignored in git)
-│
-├── app.py             # FastAPI server
-├── ingest.py          # Data ingestion script
-├── query.py           # RAG pipeline
-├── llm.py             # LLM integration
-│
-├── .env               # API keys (not committed)
-├── .env.example       # Sample config
-├── requirements.txt
-├── README.md
-```
 
 ---
 
@@ -89,7 +68,7 @@ Create a `.env` file:
 
 ```
 OPENROUTER_API_KEY=your_api_key_here
-OPENROUTER_MODEL=meta-llama/llama-3-8b-instruct
+OPENROUTER_MODEL=enter-model or use "operouter/free"
 ```
 
 ---
