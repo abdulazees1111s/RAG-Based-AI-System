@@ -184,6 +184,16 @@ This ensures **no hallucination**
 
 ---
 
+## Middleware Updates & Configuration
+
+To update middleware (such as request delay, validation, or error handling) in this project:
+
+1. **Open the middleware file:** Locate and open the relevant file in your backend directory (for example, `src/middleware/` or `middleware.js`).
+2. **Apply the changes:** Add or update the request delay, input validation, or error-handling logic.
+3. **Register in the app/router:** Confirm the middleware is mounted with `use` in the proper order inside `app.js`, `server.js`, or your route handler.
+4. **Verify and commit:** Test the endpoints (for example, using Postman), then stage, commit, and push your changes to Git.
+
+---
 ## Author
 
 **Abdul Azees**
